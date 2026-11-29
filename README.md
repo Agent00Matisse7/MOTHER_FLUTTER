@@ -1,5 +1,5 @@
 <h1>MOTHER🦋FLUTTER</h1>
-<h2>Monarch Butterfly (<i>Danaus plexippus</i>) Detection, Physics &amp; Reinforcement Learning Flight Simulation</h2>
+<h2>Monarch Butterfly (<i>Danaus plexippus</i>) Detection, Physics &amp; Reinforcement Learning Flight Simulation Prototype, v0.4 as of 11/29/2026</h2>
 <br>
 
 <div>
@@ -403,3 +403,4 @@ model.save(output_path)
 
 print(f"Successfully converted to Core ML! Saved to: {output_path}")</code></pre>
 </div>
+
