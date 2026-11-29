@@ -426,24 +426,3 @@ class ButterflyRealisticEnv(gym.Env):
 
 ---
 
-## Mobile Deployment & Core ML Conversion
-To run natively on iOS via Swift, the exported TensorFlow SavedModel (`192x192x3`) was converted into an Apple Core ML package (`.mlpackage`) using `coremltools`:
-
-```python
-import coremltools as ct
-
-saved_model_dir = "exports/best_saved_model_split"
-
-model = ct.convert(
-    saved_model_dir,
-    convert_to="mlprogram",
-    inputs=[ct.TensorType(name="images", shape=(1, 192, 192, 3))]
-)
-
-output_path = "exports/MotherFlutter.mlpackage"
-model.save(output_path)
-
-print(f"Successfully converted to Core ML! Saved to: {output_path}")
-```
-
-```
