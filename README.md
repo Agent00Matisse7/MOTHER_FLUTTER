@@ -1,4 +1,3 @@
-Click **Copy** on the code block below and paste it directly into your `README.md` on GitHub:
 
 ```markdown
 ![MuJoCo Monarch Butterfly Simulation](https://github.com/user-attachments/assets/ae9d8cd4-5b92-4e8e-8213-de67a61c5039)
