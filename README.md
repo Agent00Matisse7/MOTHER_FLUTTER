@@ -8,7 +8,7 @@
   <p>In late April of 2026, I expanded from on-device species recognition into full-stack computational modeling of the <b>Monarch butterfly (<i>Danaus plexippus</i>)</b>—combining YOLOv8/YOLO11 computer vision, empirical aerodynamic modeling, and a 3D MuJoCo reinforcement learning flight simulator.</p>
 
   <h3>Data Phase (Data Collection, Research &amp; Auto-Labeling)</h3>
-  <p><i>*Note: Raw, sanitized image files are stored under the <code>Pre-Flutter</code> directory.</i></p>
+  <p><i>*Note: Raw, sanitized image files are stored under the <code>Pre-Flutter later after uplouding via Git. File is over 4GB in storage</code> directory.</i></p>
   <p>To build a high-volume Monarch dataset without manually drawing tens of thousands of bounding boxes, I built a <b>Teacher-Student pseudo-labeling pipeline</b> on an Apple Silicon M4 Pro (24GB RAM) using PyTorch Metal Performance Shaders (<code>mps</code>):</p>
   <ul>
     <li><b>Step 1 — Train Teacher Model:</b> Trained an initial YOLOv8 Nano teacher model (<code>monarch_teacher/v12</code>) on a hand-verified Roboflow seed dataset.</li>
