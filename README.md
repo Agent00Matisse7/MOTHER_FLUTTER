@@ -103,8 +103,8 @@ MOTHER_FLUTTER/
 
 Hand-drawing tens of thousands of boxes was not realistic, so I built a pipeline on an Apple Silicon M4 Pro (24 GB) using PyTorch Metal (`mps`):
 
-1. **Train the teacher.** YOLOv8 Nano trained on a hand-verified Roboflow seed dataset.
-2. **Auto-label in a stream.** 85,000+ unannotated Kaggle butterfly images pass through the teacher with `stream=True`, writing YOLO `.txt` labels without overflowing RAM.
+1. **Train the teacher.** YOLOv8 Nano trained on a hand-verified seed dataset.
+2. **Auto-label in a stream.** 85,000+ unannotated youtube video frames butterfly images pass through the teacher with `stream=True`, writing YOLO `.txt` labels without overflowing RAM.
 3. **Train on the master set.** `master.py` merges label folders, writes `auto_monarch.yaml` with a separate hand-verified validation split, and trains at `640x640`, batch 32.
 
 Key idea (full code in [`train_teacher.py`](train_teacher.py)):
@@ -123,7 +123,6 @@ for i, r in enumerate(results):
 **Dataset notes**
 
 - Ultralytics auto-increments run names (`v1`, `v12`, ...), so the loaded weights path may differ from the `name=` used at training time. Use `exist_ok=True` with fixed names for reproducibility.
-- Dataset sources and licenses: _add Roboflow seed dataset and Kaggle dataset links and license terms here._
 
 ---
 
@@ -214,8 +213,7 @@ Issues and pull requests are welcome, especially from people with aerodynamics, 
 
 ## Credits
 
-- Seed dataset: Roboflow (_add link_)
-- Unlabeled images: Kaggle butterfly dataset (_add link_)
+- Images: Youtube Video frames extraxted https://www.youtube.com/watch?v=Mei1seyFVhU&t=14090s&pp=ygUYbWFyY2hjaCBidXR0ZWZpZXMgZmx5aW5n 
 - Tools: [Ultralytics](https://github.com/ultralytics/ultralytics), [MuJoCo](https://github.com/google-deepmind/mujoco), [Gymnasium](https://github.com/Farama-Foundation/Gymnasium), [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3)
 
 ## License
