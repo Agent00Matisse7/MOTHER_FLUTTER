@@ -1,0 +1,78 @@
+<mujoco model="monarch_butterfly_v3">
+    <compiler autolimits="true" coordinate="local" inertiafromgeom="true" meshdir="." texturedir="."/>
+
+    <option gravity="0 0 -9.81" timestep="0.002" iterations="50" solver="PGS">
+        <flag energy="enable" contact="enable"/>
+    </option>
+
+    <default>
+        <default class="wing">
+            <geom type="mesh" density="5" group="1" contype="0" conaffinity="0"/>
+            <joint type="hinge" damping="0.05" armature="0.01"/>
+            <position kp="15.0" ctrlrange="-1.2 1.2" forcerange="-1.0 1.0"/>
+        </default>
+        <default class="body_part">
+            <geom density="500"/>
+        </default>
+    </default>
+<!-- There is an alignment defect for the left/right forewing_mesh and hindwing_mesh -->
+    <asset>
+        <texture name="skybox" type="skybox" builtin="gradient" rgb1=".5 .8 1" rgb2="1 1 1" width="512" height="512"/>
+        <material name="buttbody_mat" specular="0.5" shininess="0.16" emission="0.0"/>
+        <material name="butteye_mat" rgba="0.078 0.007 0.074 1" specular="0.5" shininess="0.16" emission="0.0"/>
+        <material name="buttface_mat" specular="0.5" shininess="0.16" emission="0.0"/>
+        <material name="buttpiez_mat" rgba="0.0 0.0 0.0 1" specular="0.5" shininess="0.16" emission="0.0"/>
+        <material name="buttwiba_mat" specular="0.5" shininess="0.16" emission="0.0"/>
+        <material name="buttwifr_mat" specular="0.5" shininess="0.16" emission="0.0"/>
+        <material name="default_mat" rgba="0.8 0.8 0.8 1" specular="0.5" shininess="0.25" emission="0.0"/>
+
+        <mesh name="body_mesh" file="BUTTBODY.obj" scale="0.01 0.01 0.01"/>
+        <mesh name="eye_mesh" file="BUTTEYE.obj" scale="0.01 0.01 0.01"/>
+        <mesh name="face_mesh" file="BUTTFACE.obj" scale="0.01 0.01 0.01"/>
+        <mesh name="piez_mesh" file="BUTTPIEZ.obj" scale="0.01 0.01 0.01"/>
+        <mesh name="left_forewing_mesh" file="BUTTWIFR.obj" scale="0.01 0.01 0.01"/>
+        <mesh name="right_forewing_mesh" file="BUTTWIFR.obj" scale="0.01 -0.01 0.01"/>
+        <mesh name="left_hindwing_mesh" file="BUTTWIBA.obj" scale="0.01 0.01 0.01"/>
+        <mesh name="right_hindwing_mesh" file="BUTTWIBA.obj" scale="0.01 -0.01 0.01"/>
+    </asset>
+
+    <worldbody>
+        <light pos="0 0 10" dir="0 0 -1" diffuse="1 1 1"/>
+
+        <body name="thorax" pos="0 0 1" childclass="body_part">
+            <freejoint name="root"/>
+            <geom type="mesh" mesh="body_mesh" material="buttbody_mat" mass="0.0002"/>
+
+            <body name="eyes" pos="0.01 0 0.005"><geom type="mesh" mesh="eye_mesh" material="butteye_mat"/></body>
+            <body name="face" pos="0.015 0 0"><geom type="mesh" mesh="face_mesh" material="buttface_mat"/></body>
+            <body name="legs" pos="0 0 -0.005"><geom type="mesh" mesh="piez_mesh" material="buttpiez_mat"/></body>
+
+            <body name="left_wing_root" pos="0 0.005 0.01" childclass="wing">
+                <joint name="left_flap" axis="1 0 0" range="-70 70"/>
+                <geom mesh="left_forewing_mesh" material="buttwifr_mat" pos="0.01 0.02 0" euler="0 0 15"/>
+
+                <body name="left_wing_sub" pos="0.01 0.03 0">
+                    <joint name="left_wing_twist" axis="0 1 0" range="-20 20"/>
+                    <geom mesh="left_hindwing_mesh" material="buttwiba_mat" pos="-0.02 -0.005 0"/>
+                </body>
+            </body>
+
+            <body name="right_wing_root" pos="0 -0.005 0.01" childclass="wing">
+                <joint name="right_flap" axis="1 0 0" range="-70 70"/>
+                <geom mesh="right_forewing_mesh" material="buttwifr_mat" pos="0.01 -0.02 0" euler="0 0 -15"/>
+
+                <body name="right_wing_sub" pos="0.01 -0.03 0">
+                    <joint name="right_wing_twist" axis="0 1 0" range="-20 20"/>
+                    <geom mesh="right_hindwing_mesh" material="buttwiba_mat" pos="-0.02 0.005 0"/>
+                </body>
+            </body>
+        </body>
+    </worldbody>
+
+    <actuator>
+        <position name="act_left_flap" joint="left_flap" class="wing"/>
+        <position name="act_right_flap" joint="right_flap" class="wing"/>
+        <position name="act_left_twist" joint="left_wing_twist" class="wing" kp="2.0"/>
+        <position name="act_right_twist" joint="right_wing_twist" class="wing" kp="2.0"/>
+    </actuator>
+</mujoco>
