@@ -1,3 +1,4 @@
+<img width="1728" height="1117" alt="Screenshoot simulation" src="https://github.com/user-attachments/assets/ae9d8cd4-5b92-4e8e-8213-de67a61c5039" />
 <h1>MOTHER🦋FLUTTER</h1>
 <h2>Monarch Butterfly (<i>Danaus plexippus</i>) Detection, Physics &amp; Reinforcement Learning Flight Simulation Prototype, v0.4 as of 11/29/2026</h2>
 <br>
