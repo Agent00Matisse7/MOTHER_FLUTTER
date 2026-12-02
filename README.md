@@ -215,6 +215,7 @@ Issues and pull requests are welcome, especially from people with aerodynamics, 
 
 - Images: Youtube Video frames extraxted https://www.youtube.com/watch?v=Mei1seyFVhU&t=14090s&pp=ygUYbWFyY2hjaCBidXR0ZWZpZXMgZmx5aW5n 
 - Tools: [Ultralytics](https://github.com/ultralytics/ultralytics), [MuJoCo](https://github.com/google-deepmind/mujoco), [Gymnasium](https://github.com/Farama-Foundation/Gymnasium), [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3)
+- Monarch Butterfly model (v0.5): "Monarch Butterfly" (https://skfb.ly/on6yB) by dudecon is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
 
 ## License
 
